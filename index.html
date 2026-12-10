@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>For My Dhrutiiii ❤️</title>
 
 <style>
@@ -12,8 +13,12 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Georgia', serif;
+  font-family: Georgia, serif;
   background: #fff0f5;
   color: #8b3a62;
   text-align: center;
@@ -73,7 +78,7 @@ button:active {
 .heart {
   position: fixed;
   bottom: -30px;
-  animation: float 7s linear infinite;
+  animation: float 7s linear forwards;
   pointer-events: none;
   z-index: 10;
 }
@@ -91,8 +96,14 @@ button:active {
 }
 
 @keyframes appear {
-  from {opacity: 0; transform: translateY(20px);}
-  to {opacity: 1; transform: translateY(0);}
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .cake {
@@ -101,32 +112,79 @@ button:active {
 }
 
 @keyframes bounce {
-  50% {transform: translateY(-12px);}
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 footer {
   padding: 30px;
   background: #ffd6e5;
 }
+
+.music-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 15px;
+  z-index: 100;
+  margin: 0;
+  padding: 12px 17px;
+  font-size: 14px;
+}
+
+#musicStatus {
+  position: fixed;
+  bottom: 65px;
+  right: 15px;
+  font-size: 12px;
+  background: white;
+  padding: 7px 12px;
+  border-radius: 15px;
+  z-index: 100;
+}
+
+@media(max-width: 400px) {
+  h1 {
+    font-size: 29px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<section>
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- WELCOME -->
+<section id="home">
+
   <div style="font-size:65px">🎀</div>
+
   <h1>Heyyy Dhrutiiii ❤️</h1>
+
   <p>
     Someone has created a little world<br>
     just for youuu!
   </p>
-  <button onclick="showSection('welcome')">
+
+  <button onclick="startSurprise()">
     Open Your Surprise 💗
   </button>
+
 </section>
 
+<!-- INTRODUCTION -->
 <section id="welcome">
+
   <h1>Welcome to my little world 🌷</h1>
+
   <div class="card">
     <p>
       This little website is made with lots of love
@@ -134,26 +192,37 @@ footer {
       Every little thing here is for youuu! 💕
     </p>
   </div>
+
   <button onclick="showSection('reasons')">
     Continue 💖
   </button>
+
 </section>
 
+<!-- REASONS -->
 <section id="reasons">
+
   <h2>Reasons I Love You 💗</h2>
 
   <div class="card">Your cute little smile 🥹</div>
+
   <div class="card">The way you make me happy 💕</div>
+
   <div class="card">Your adorable nature 🌷</div>
+
   <div class="card">Every little thing about you ❤️</div>
+
   <div class="card">Because you're MY DHRUTIIII! 🫶🏻</div>
 
   <button onclick="showSection('memories')">
     Next Surprise 🎁
   </button>
+
 </section>
 
+<!-- MEMORIES -->
 <section id="memories">
+
   <h2>Our Little Memories 🌸</h2>
 
   <div class="card">
@@ -174,11 +243,16 @@ footer {
   <button onclick="showSection('letterSection')">
     A Letter For You 💌
   </button>
+
 </section>
 
+<!-- LOVE LETTER -->
 <section id="letterSection">
+
   <h2>A Little Letter For You 💌</h2>
+
   <div style="font-size:75px">💌</div>
+
   <p>There's something I want to tell you...</p>
 
   <button onclick="openLetter()">
@@ -186,6 +260,7 @@ footer {
   </button>
 
   <div class="card" id="letter">
+
     <h2>My Dhrutiiii ❤️</h2>
 
     <p>
@@ -198,14 +273,18 @@ footer {
       happpy birthday to my baachaaaaa
       ummmmmmmmmmmmaaaaaaaaa 💕💖🫶🏻
     </p>
+
   </div>
 
   <button onclick="showSection('dreams')">
     One More Thing 🌷
   </button>
+
 </section>
 
+<!-- DREAMS -->
 <section id="dreams">
+
   <h2>Our Little Dreams 🌍</h2>
 
   <div class="card">
@@ -226,12 +305,16 @@ footer {
   <button onclick="showSection('birthday')">
     Final Surprise 🎂
   </button>
+
 </section>
 
+<!-- BIRTHDAY -->
 <section id="birthday">
+
   <div class="cake">🎂</div>
 
   <h1>Happy Birthdayyyy!</h1>
+
   <h2>My Chutankliiiii ❤️</h2>
 
   <p>
@@ -248,6 +331,7 @@ footer {
   </h2>
 
   <p>Forever your special little surprise. 🎀</p>
+
 </section>
 
 <footer>
@@ -255,32 +339,96 @@ footer {
   Just for Dhruti.
 </footer>
 
+<!-- MUSIC CONTROL -->
+<div id="musicStatus">🎵 Music Off</div>
+
+<button class="music-btn" onclick="toggleMusic()">
+  🎵 Music ON/OFF
+</button>
+
 <script>
 
+const music = document.getElementById("bgMusic");
+
+let musicStarted = false;
+
+function startSurprise() {
+
+  music.play().then(() => {
+    musicStarted = true;
+    updateMusicStatus();
+  }).catch(() => {
+    document.getElementById("musicStatus").innerText =
+      "🎵 Tap Music ON";
+  });
+
+  showSection("welcome");
+}
+
+function toggleMusic() {
+
+  if (music.paused) {
+
+    music.play().then(() => {
+      musicStarted = true;
+      updateMusicStatus();
+    }).catch(() => {
+      document.getElementById("musicStatus").innerText =
+        "Music unavailable";
+    });
+
+  } else {
+
+    music.pause();
+    updateMusicStatus();
+
+  }
+
+}
+
+function updateMusicStatus() {
+
+  document.getElementById("musicStatus").innerText =
+    music.paused ? "🎵 Music Off" : "🎵 Music Playing ❤️";
+
+}
+
 function showSection(id) {
+
   document.getElementById(id).scrollIntoView({
     behavior: "smooth"
   });
+
 }
 
 function openLetter() {
+
   document.getElementById("letter").style.display = "block";
+
 }
 
 function createHeart() {
+
   const heart = document.createElement("div");
+
   heart.className = "heart";
+
   heart.innerHTML = ["❤️","💕","💗","🌸","💖"][
-    Math.floor(Math.random()*5)
+    Math.floor(Math.random() * 5)
   ];
 
-  heart.style.left = Math.random()*100 + "vw";
-  heart.style.fontSize = (15+Math.random()*20)+"px";
-  heart.style.animationDuration = (5+Math.random()*5)+"s";
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.fontSize =
+    (15 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (5 + Math.random() * 5) + "s";
 
   document.body.appendChild(heart);
 
   setTimeout(() => heart.remove(), 10000);
+
 }
 
 setInterval(createHeart, 700);
