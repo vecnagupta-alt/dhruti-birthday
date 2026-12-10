@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dhrutiiii ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: #fff0f5;
+  color: #8b3a62;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 75px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+button {
+  background: #ff77a8;
+  color: white;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin-top: 25px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #ffb6cc;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 22px;
+  margin: 15px 0;
+  width: 100%;
+  max-width: 350px;
+  box-shadow: 0 5px 20px #f5bfd2;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+#letter {
+  display: none;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.cake {
+  font-size: 100px;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% {transform: translateY(-12px);}
+}
+
+footer {
+  padding: 30px;
+  background: #ffd6e5;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <div style="font-size:65px">🎀</div>
+  <h1>Heyyy Dhrutiiii ❤️</h1>
+  <p>
+    Someone has created a little world<br>
+    just for youuu!
+  </p>
+  <button onclick="showSection('welcome')">
+    Open Your Surprise 💗
+  </button>
+</section>
+
+<section id="welcome">
+  <h1>Welcome to my little world 🌷</h1>
+  <div class="card">
+    <p>
+      This little website is made with lots of love
+      just for my favourite person.
+      Every little thing here is for youuu! 💕
+    </p>
+  </div>
+  <button onclick="showSection('reasons')">
+    Continue 💖
+  </button>
+</section>
+
+<section id="reasons">
+  <h2>Reasons I Love You 💗</h2>
+
+  <div class="card">Your cute little smile 🥹</div>
+  <div class="card">The way you make me happy 💕</div>
+  <div class="card">Your adorable nature 🌷</div>
+  <div class="card">Every little thing about you ❤️</div>
+  <div class="card">Because you're MY DHRUTIIII! 🫶🏻</div>
+
+  <button onclick="showSection('memories')">
+    Next Surprise 🎁
+  </button>
+</section>
+
+<section id="memories">
+  <h2>Our Little Memories 🌸</h2>
+
+  <div class="card">
+    <h3>Our Conversations 💬</h3>
+    <p>Those little talks which make ordinary days special.</p>
+  </div>
+
+  <div class="card">
+    <h3>Our Cute Moments 🥹</h3>
+    <p>Every little moment with you deserves a special place.</p>
+  </div>
+
+  <div class="card">
+    <h3>Our Togetherness 💗</h3>
+    <p>Here's to making many more beautiful memories.</p>
+  </div>
+
+  <button onclick="showSection('letterSection')">
+    A Letter For You 💌
+  </button>
+</section>
+
+<section id="letterSection">
+  <h2>A Little Letter For You 💌</h2>
+  <div style="font-size:75px">💌</div>
+  <p>There's something I want to tell you...</p>
+
+  <button onclick="openLetter()">
+    Open My Letter 💗
+  </button>
+
+  <div class="card" id="letter">
+    <h2>My Dhrutiiii ❤️</h2>
+
+    <p>
+      Meri jaan Dhrutii i lovee you sabse jaada
+      and i promise mai kabhi tujhe tang nhi karunga
+      hamesha tujhe khush rkhne ki try karunga
+      mai apni past ki galtiyon ko lekar guilty hun
+      sorryy butt I have now changed completely for youu
+      you are my only one you are my world
+      happpy birthday to my baachaaaaa
+      ummmmmmmmmmmmaaaaaaaaa 💕💖🫶🏻
+    </p>
+  </div>
+
+  <button onclick="showSection('dreams')">
+    One More Thing 🌷
+  </button>
+</section>
+
+<section id="dreams">
+  <h2>Our Little Dreams 🌍</h2>
+
+  <div class="card">
+    <p>
+      More smiles, more laughter,
+      more beautiful memories
+      and countless happy moments. ❤️
+    </p>
+  </div>
+
+  <div class="card">
+    <p>
+      I hope life gives you everything
+      your beautiful heart wishes for. 🌸
+    </p>
+  </div>
+
+  <button onclick="showSection('birthday')">
+    Final Surprise 🎂
+  </button>
+</section>
+
+<section id="birthday">
+  <div class="cake">🎂</div>
+
+  <h1>Happy Birthdayyyy!</h1>
+  <h2>My Chutankliiiii ❤️</h2>
+
+  <p>
+    May your life always be filled
+    with happiness, love and endless smiles.
+  </p>
+
+  <div style="font-size:45px;margin-top:25px">
+    💕 💖 🫶🏻 🌷
+  </div>
+
+  <h2 style="margin-top:30px">
+    I LOVE YOUUU! ❤️
+  </h2>
+
+  <p>Forever your special little surprise. 🎀</p>
+</section>
+
+<footer>
+  Made with lots of love ❤️<br>
+  Just for Dhruti.
+</footer>
+
+<script>
+
+function showSection(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💗","🌸","💖"][
+    Math.floor(Math.random()*5)
+  ];
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15+Math.random()*20)+"px";
+  heart.style.animationDuration = (5+Math.random()*5)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
